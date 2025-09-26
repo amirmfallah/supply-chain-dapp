@@ -1,0 +1,67 @@
+{
+  "name": "supply-chain-dapp",
+  "version": "1.0.0",
+  "description": "A decentralized supply chain tracking application built with Truffle and React",
+  "main": "truffle-config.js",
+  "scripts": {
+    "compile": "truffle compile",
+    "migrate": "truffle migrate --reset",
+    "test": "truffle test",
+    "test:simple": "truffle test ./test/SupplyChainSimple.test.js",
+    "ganache": "ganache-cli --host 127.0.0.1 --port 7545 --deterministic",
+    "deploy": "npm run compile && npm run migrate",
+    "start": "cd client && npm start",
+    "build": "cd client && npm run build",
+    "install:client": "cd client && npm install",
+    "dev": "concurrently \"npm run ganache\" \"npm run start\"",
+    "setup": "npm install && npm run install:client && npm run deploy",
+    "clean": "rm -rf build/ && cd client && rm -rf build/",
+    "lint": "cd client && npm run lint",
+    "format": "cd client && npm run format",
+    "security:test": "snyk test",
+    "security:monitor": "snyk monitor",
+    "security:fix": "snyk fix",
+    "audit": "npm audit && cd client && npm audit"
+  },
+  "keywords": [
+    "blockchain",
+    "ethereum",
+    "truffle",
+    "react",
+    "supply-chain",
+    "dapp",
+    "web3",
+    "smart-contracts"
+  ],
+  "author": "Supply Chain DApp Developer",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/supply-chain-dapp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/supply-chain-dapp/issues"
+  },
+  "homepage": "https://github.com/your-username/supply-chain-dapp#readme",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "snyk": "^1.1299.1",
+    "truffle-assertions": "^0.9.2"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "truffle": {
+    "contracts_directory": "./contracts",
+    "migrations_directory": "./migrations",
+    "test_directory": "./test",
+    "contracts_build_directory": "./build/contracts"
+  },
+  "directories": {
+    "test": "./test",
+    "contracts": "./contracts",
+    "migrations": "./migrations",
+    "client": "./client"
+  }
+}
